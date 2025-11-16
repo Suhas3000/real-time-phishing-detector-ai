@@ -1,0 +1,3 @@
+http://free-gift.example/claim
+http://phishy-site-1234.com/login
+http://update-payments.example.net

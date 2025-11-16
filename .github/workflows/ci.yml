@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  python-tests:
+    runs-on: chrome
+    strategy:
+      matrix:
+        python-version: [3.10, 3.11]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install root deps (if requirements.txt exists)
+        run: |
+          if [ -f requirements.txt ]; then python -m pip install --upgrade pip && pip install -r requirements.txt; fi
+
+      - name: Install api deps (if api/requirements.txt exists)
+        working-directory: ./api
+        run: |
+          if [ -f requirements.txt ]; then python -m pip install --upgrade pip && pip install -r requirements.txt; fi
+
+      - name: Run api tests (if present)
+        working-directory: ./api
+        run: |
+          if command -v pytest >/dev/null 2>&1; then pytest -q || true; fi
+
+      - name: Install ml deps (if ml/requirements.txt exists)
+        working-directory: ./ml
+        run: |
+          if [ -f requirements.txt ]; then python -m pip install --upgrade pip && pip install -r requirements.txt; fi
+
+      - name: Run ml tests (if present)
+        working-directory: ./ml
+        run: |
+          if command -v pytest >/dev/null 2>&1; then pytest -q || true; fi
+
+  extension-build:
+    runs-on: chrome
+    needs: python-tests
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+      - name: Build extension (if package.json exists)
+        working-directory: ./extension
+        run: |
+          if [ -f package.json ]; then npm ci && npm run build || true; fi

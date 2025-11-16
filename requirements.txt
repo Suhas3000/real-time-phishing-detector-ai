@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+pydantic
+scikit-learn
+xgboost
+pandas
+numpy
+python-whois
+dnspython
+requests
+joblib
+uvicorn
+pytest
+flask-caching
+python-multipart
