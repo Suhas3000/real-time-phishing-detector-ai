@@ -1,44 +1,62 @@
-# real-time-phish-ai# Real-Time-Phish-AI
+#  Real-Time Phishing Detector AI 🔗
+
+An AI-powered system that detects phishing websites instantly using a Chrome extension, machine learning models, and a backend API. It analyzes URLs in real time and alerts users with accurate risk scores to prevent phishing attacks while browsing.
 
 
-Realtime phishing URL detection with ML, a FastAPI backend, and a Chrome extension + React dashboard.
+##  Features
+- Real-time URL scanning through a Chrome extension  
+- ML-based phishing classification  
+- Fast backend API for URL scoring  
+- Clean and simple UI for live alerts  
+- Dataset preprocessing and model training scripts  
 
+## 🧩 Project Structure
+```
+real-time-phishing-detector-ai
+│── extension/   # Chrome extension UI + URL scanner
+│── api/         # Backend API for model inference
+│── ml/          # Machine learning models + training scripts
+│── scripts/     # Dataset processing tools
+```
 
-## Features
-- URL-based feature extraction (length, tokens, WHOIS, DNS, entropy, etc.)
-- ML models (RandomForest/XGBoost) with evaluation and versioning
-- FastAPI prediction endpoint
-- Chrome extension to warn users in-browser
-- Dashboard to view prediction history and metrics
-- Threat feed integration (PhishTank/OpenPhish/URLhaus)
+## ⚙️ Setup
 
-
-## Quickstart (dev)
-
-
-1. Clone the repo
+### Backend
 ```bash
-git clone https://github.com/<Suhas3000>/real-time-phish-ai.git
-cd real-time-phish-ai
-
-# real-time-phish-ai
-
-Real-time phishing detector — a multi-component project containing:
-- `extension/` — browser extension for detecting phishing in real time
-- `api/` — backend API to score URLs and deliver model predictions
-- `ml/` — model training and inference code, datasets, and utilities
-- `dashboard/` — admin or monitoring dashboard
-- `scripts/` — helper scripts and local tooling
-
-## Quick summary
-This repo aims to detect phishing sites in real time (browser extension + API + ML). The extension collects minimal URL/context metadata, queries the API, and displays a risk score/label to the user. The ML folder contains training pipelines and exported models used by the API.
-
-## Quickstart (local)
-> Assumes you run commands from repo root: `D:\PROJECTS\real-time-phish-ai\real-time-phish-ai`
-
-1. Create and activate virtualenv (Windows PowerShell):
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install --upgrade pip
+git clone https://github.com/Suhas3000/real-time-phishing-detector-ai.git
+cd real-time-phishing-detector-ai
+python -m venv venv
+venv\Scripts\activate
 pip install -r requirements.txt
+```
+
+Run API:
+```bash
+cd api
+uvicorn main:app --reload
+```
+
+### Chrome Extension
+1. Open `chrome://extensions/`  
+2. Enable **Developer Mode**  
+3. Click **Load Unpacked**  
+4. Select the `extension/` folder  
+
+---
+
+## Train Model
+```bash
+cd ml
+python train_final_tuned.py
+```
+
+---
+
+## 📜 License
+MIT License
+
+---
+
+## ⭐ Support  
+If you find this project useful, please give it a ⭐ on GitHub!
+
