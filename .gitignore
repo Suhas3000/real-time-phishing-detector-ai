@@ -1,0 +1,71 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+venv*/
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+dist/
+build/
+*.egg-info/
+
+# Virtualenv
+ENV/
+env.bak/
+
+# VSCode
+.vscode/
+
+# PyCharm
+.idea/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Env files / secrets
+.env
+.env.*
+secrets.json
+credentials.json
+config.yaml
+
+# Node/npm (for extension/dashboard)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+build/
+dist/
+out/
+
+# Extension / Chromium packaging
+*.crx
+*.pem
+
+# Python test cache
+.coverage
+htmlcov/
+.tox/
+.pytest_cache/
+
+# Docker
+docker-compose.override.yml
+*.tar
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# JetBrains
+*.iml
+
+# Misc
+*.sqlite3

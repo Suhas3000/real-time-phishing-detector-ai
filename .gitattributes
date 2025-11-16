@@ -1,0 +1,11 @@
+# ensure consistent line endings for text files
+* text=auto
+
+# treat binary files as binary
+*.png binary
+*.jpg binary
+*.exe binary
+*.dll binary
+
+# avoid CRLF warnings for venv if anything slipped
+venv/** text eol=crlf
